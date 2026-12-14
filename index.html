@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f6f7f1" />
+  <meta name="application-version" content="" />
+  <link rel="icon" href="data:," />
+  <meta name="application-name" content="Kent Atlas" />
+  <meta name="description" content="Turn a world map selection into a 3D city scene with terrain, buildings, roads, bridges and water. Preview in your browser and export metre-scale GLB for Blender." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Kent Atlas" />
+  <meta property="og:title" content="Kent Atlas — 3D City &amp; Terrain Map Generator" />
+  <meta property="og:description" content="Turn a world map selection into a 3D city scene with terrain, buildings, roads, bridges and water. Preview in your browser and export metre-scale GLB for Blender." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Kent Atlas — 3D City &amp; Terrain Map Generator" />
+  <meta name="twitter:description" content="Turn a world map selection into a 3D city scene with terrain, buildings, roads, bridges and water. Preview in your browser and export metre-scale GLB for Blender." />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Kent Atlas",
+      "description": "Turn a world map selection into a 3D city scene with terrain, buildings, roads, bridges and water. Preview in your browser and export metre-scale GLB for Blender.",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires a WebGL-capable browser",
+      "codeRepository": "https://github.com/anil7x/kent-atlas"
+    }
+  </script>
+  <title>Kent Atlas — 3D City &amp; Terrain Map Generator</title>
+</head>
+<body>
+  <section id="launcher" class="launcher" aria-labelledby="launcher-title">
+    <canvas id="launcher-dots" class="launcher-dots" aria-hidden="true" hidden></canvas>
+    <div class="launcher-shell">
+      <header class="launcher-intro">
+        <div class="launcher-title-row">
+          <span class="launcher-mark" aria-hidden="true"><i data-lucide="layers"></i></span>
+          <h1 id="launcher-title">Kent Atlası</h1>
+        </div>
+        <p class="launcher-description">Dünya haritasından 3B sahneler ve modeller oluştur.</p>
+      </header>
+      <div class="launcher-atlas" aria-hidden="true"><canvas id="launcher-city"></canvas></div>
+      <nav class="launcher-actions" aria-label="Kent Atlası araçları">
+        <button id="start" class="launcher-start" type="button"><i data-lucide="map"></i><span>Başla</span><i data-lucide="arrow-right"></i></button>
+        <button id="open-model" type="button" class="launcher-shortcut"><i data-lucide="box"></i><span>Model üret</span><span class="beta-label">Beta</span></button>
+        <button id="open-projects" type="button" class="launcher-shortcut" aria-haspopup="dialog"><i data-lucide="folder-open"></i><span>Projelerim</span></button>
+      </nav>
+      <p id="launcher-error" class="launcher-error" role="alert" hidden></p>
+      <footer class="launcher-footer"><span id="launcher-version"></span><div class="launcher-footer-actions"><button id="open-settings" type="button" aria-haspopup="dialog"><i data-lucide="settings-2"></i>Ayarlar</button><button id="open-versions" type="button"><i data-lucide="history"></i>Sürüm geçmişi</button></div></footer>
+    </div>
+  </section>
+  <header class="topbar" hidden>
+    <a id="return-home" class="brand" href="?menu=1" aria-label="Ana menü" title="Ana menü">
+      <span class="brand-icon" aria-hidden="true"><i data-lucide="layers"></i></span>
+      <span class="brand-copy"><span class="brand-name">Kent <b>Atlası</b></span><span class="brand-meta"><span class="brand-home-label">Ana menü</span><span id="app-version" class="app-version"></span></span></span>
+    </a>
+    <div class="top-tabs" role="group" aria-label="Çalışma görünümü">
+      <button id="tab-map" class="tab active" aria-label="Dünya haritası" aria-pressed="true"><i data-lucide="map"></i><span>Dünya haritası</span></button>
+      <button id="tab-scene" class="tab" aria-label="3B sahne" aria-pressed="false" disabled><i data-lucide="box"></i><span>3B sahne</span></button>
+    </div>
+    <div class="workspace-actions">
+      <button id="workspace-settings" class="icon-button" type="button" aria-label="Ayarlar" title="Ayarlar" aria-haspopup="dialog"><i data-lucide="settings-2"></i></button>
+      <button id="workspace-projects" class="icon-button" type="button" aria-label="Projelerim" title="Projelerim" aria-haspopup="dialog"><i data-lucide="folder-open"></i></button>
+      <button id="save-map-project" class="icon-button" type="button" aria-label="Alanı proje olarak kaydet" title="Alanı proje olarak kaydet" aria-haspopup="dialog" disabled><i data-lucide="bookmark-plus"></i></button>
+      <button id="export" class="export" aria-label="GLB indir" title="GLB indir" disabled><i data-lucide="download"></i><span>GLB indir</span></button>
+    </div>
+  </header>
+
+  <main hidden>
+    <aside class="sidebar" aria-label="Alan ve sahne ayarları">
+      <section class="detail-panel" aria-label="3B sahne ayarları">
+        <div class="detail-control">
+          <div class="detail-heading"><label for="map-detail-range">Harita detayı</label><output id="map-detail-value" aria-hidden="true"></output></div>
+          <input class="detail-range" id="map-detail-range" type="range" min="0" max="5" value="2" />
+          <div class="detail-choices" id="map-detail-choices"></div>
+        </div>
+        <div class="detail-control">
+          <div class="detail-heading"><label for="quality-range">3B sahne kalitesi</label><output id="quality-value" aria-hidden="true"></output></div>
+          <input class="detail-range" id="quality-range" type="range" min="0" max="4" value="2" />
+          <div class="detail-choices" id="quality-choices"></div>
+        </div>
+        <div class="detail-control">
+          <div class="detail-heading"><label for="resolution-range">Harita çözünürlüğü</label><output id="resolution-value" aria-hidden="true"></output></div>
+          <input class="detail-range" id="resolution-range" type="range" min="0" max="5" value="1" />
+          <div class="detail-choices" id="resolution-choices"></div>
+        </div>
+        <div class="detail-extras" role="group" aria-label="Ek sahne detayları">
+          <button id="super-drawing" type="button" aria-pressed="false"><i data-lucide="scan-line"></i><strong>Süper Çizim</strong><i class="detail-lock" data-lucide="lock-keyhole" aria-hidden="true"></i><i class="detail-active" data-lucide="check" aria-hidden="true"></i></button>
+          <button id="pro-quality" type="button" aria-pressed="false"><i data-lucide="trees"></i><strong>Pro Kalite</strong><i class="detail-lock" data-lucide="lock-keyhole" aria-hidden="true"></i><i class="detail-active" data-lucide="check" aria-hidden="true"></i></button>
+        </div>
+        <button id="plans" class="plans-trigger" type="button" aria-label="Alan planları" aria-haspopup="dialog"><i data-lucide="layers"></i><span id="active-plan">Standart · 25 km²</span><i data-lucide="chevron-right"></i></button>
+      </section>
+      <section class="selection" aria-labelledby="selection-label">
+        <div class="section-heading"><h2 id="selection-label">Alan seçimi</h2><button id="clear" class="icon-button" title="Seçimi temizle" aria-label="Seçimi temizle" disabled><i data-lucide="trash-2"></i></button></div>
+        <div class="mode-buttons" role="group" aria-label="Harita araçları">
+          <button id="pan" class="mode active" aria-pressed="true"><i data-lucide="hand"></i> Gezin</button>
+          <button id="draw" class="mode" aria-pressed="false"><i data-lucide="square-dashed"></i> Alan çiz</button>
+        </div>
+        <div class="area-card">
+          <div><span class="field-label">Seçilen yüzölçümü</span><div class="metric"><output id="area">—</output><span>km²</span></div></div>
+          <span class="area-icon"><i data-lucide="scan"></i></span>
+        </div>
+        <button id="generate" class="primary" type="button" disabled><i data-lucide="box"></i> <span>3B sahne oluştur</span><i data-lucide="arrow-up-right"></i></button>
+        <button id="random-map" type="button" aria-haspopup="dialog"><i data-lucide="shuffle"></i><span>Rastgele harita</span><i data-lucide="chevron-right"></i></button>
+        <div id="preview-status" class="preview-status" role="status" aria-live="polite" hidden></div>
+      </section>
+
+      <section id="render-panel" class="render-panel" aria-label="Sahne renderı" hidden>
+        <button id="render" type="button" class="primary" disabled><i data-lucide="camera"></i><span>PNG render al</span><i data-lucide="download"></i></button>
+      </section>
+    </aside>
+
+    <section id="map-panel" class="workspace" aria-label="Dünya haritası">
+      <div id="map"></div>
+      <button id="example" type="button" class="map-example" aria-label="İstanbul örneğini aç" title="Tarihî Yarımada, İstanbul"><i data-lucide="map-pin"></i> Örnek alan</button>
+      <div class="map-controls" role="group" aria-label="Harita gezinme kontrolleri">
+        <button id="zoom-in" class="icon-button" title="Yakınlaş" aria-label="Yakınlaş"><i data-lucide="plus"></i></button>
+        <button id="zoom-out" class="icon-button" title="Uzaklaş" aria-label="Uzaklaş"><i data-lucide="minus"></i></button>
+        <button id="focus-selection" class="icon-button" type="button" title="Seçime odaklan" aria-label="Seçime odaklan" disabled><i data-lucide="focus"></i></button>
+        <button id="share-selection" class="icon-button" type="button" title="Alan bağlantısını paylaş" aria-label="Alan bağlantısını paylaş" aria-haspopup="dialog" disabled><i data-lucide="link-2"></i></button>
+        <button id="reset-map" class="icon-button" title="Dünya görünümüne dön" aria-label="Dünya görünümüne dön"><i data-lucide="globe-2"></i></button>
+      </div>
+    </section>
+
+    <section id="scene-panel" class="workspace model-view" aria-label="3B sahne" hidden>
+      <div id="model-viewport"></div>
+      <div class="map-controls" role="group" aria-label="Sahne perspektifi">
+        <button id="home-camera" class="icon-button" title="Sahneyi kadraja al" aria-label="Sahneyi kadraja al"><i data-lucide="focus"></i></button>
+        <button id="top-camera" class="icon-button" title="Üstten görünüm" aria-label="Üstten görünüm"><i data-lucide="arrow-down-to-line"></i></button>
+        <details id="layer-menu">
+          <summary class="icon-button" aria-label="Katmanlar" title="Katmanlar"><i data-lucide="layers"></i></summary>
+          <div id="layers" role="group" aria-label="Katmanlar"></div>
+        </details>
+      </div>
+      <div id="map-source" class="model-attribution"><a href="https://openfreemap.org/" target="_blank" rel="noreferrer">OpenFreeMap</a> · <a href="https://openmaptiles.org/" target="_blank" rel="noreferrer">OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap</a> · <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noreferrer">Mapzen Terrain</a></div>
+      <div id="generated-source" class="model-attribution" hidden>Kurmaca harita</div>
+    </section>
+    <section id="loading" class="loading-screen" aria-labelledby="loading-title" hidden>
+      <div class="loading-card">
+        <div class="loading-body">
+          <div class="loading-heading">
+            <span class="loading-mark" aria-hidden="true"><i data-lucide="layers"></i></span>
+            <h2 id="loading-title">3B sahne hazırlanıyor</h2>
+          </div>
+          <ol id="loading-steps" class="loading-steps" aria-label="Yükleme aşamaları">
+            <li><span class="loading-step-icon" aria-hidden="true"><i data-lucide="map"></i><i data-lucide="check"></i></span><span>Harita verisi</span></li>
+            <li><span class="loading-step-icon" aria-hidden="true"><i data-lucide="box"></i><i data-lucide="check"></i></span><span>Modelleme</span></li>
+            <li><span class="loading-step-icon" aria-hidden="true"><i data-lucide="scan"></i><i data-lucide="check"></i></span><span>Önizleme</span></li>
+          </ol>
+          <div class="loading-footer">
+            <span id="loading-stage" role="status"></span>
+            <button id="cancel-load" type="button"><i data-lucide="x" aria-hidden="true"></i> İptal et</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog id="random-dialog" aria-labelledby="random-title">
+    <header class="random-heading">
+      <span class="plans-icon" aria-hidden="true"><i data-lucide="shuffle"></i></span>
+      <h2 id="random-title">Rastgele harita</h2>
+      <form method="dialog"><button class="icon-button" aria-label="Rastgele harita ayarlarını kapat"><i data-lucide="x"></i></button></form>
+    </header>
+    <div class="random-layout">
+      <form id="random-form" class="random-options">
+        <label class="field-label" for="random-area">Alan büyüklüğü</label>
+        <div class="random-number"><input id="random-area" name="area" type="number" min="0.01" step="any" value="5" required /><span>km²</span></div>
+        <p id="random-limit"></p>
+        <label class="field-label" for="random-kind">Arazi türü</label>
+        <select id="random-kind" name="kind"><option value="any">Rastgele</option><option value="city" selected>Kıyı metropolü</option><option value="coast">Kıyı</option><option value="mountain">Dağlık</option><option value="forest">Ormanlık</option></select>
+        <p id="random-error" role="alert" hidden></p>
+      </form>
+      <div id="random-settings"></div>
+    </div>
+    <button class="primary" id="random-generate" type="submit" form="random-form"><i data-lucide="box"></i><span>Haritayı oluştur</span><i data-lucide="arrow-up-right"></i></button>
+  </dialog>
+  <dialog id="plans-dialog" aria-labelledby="plans-title">
+    <div class="plans-heading">
+      <span class="plans-icon" aria-hidden="true"><i data-lucide="layers"></i></span>
+      <h2 id="plans-title">Alan planları</h2>
+      <form method="dialog"><button class="icon-button" aria-label="Kapat"><i data-lucide="x"></i></button></form>
+    </div>
+    <div id="plan-options"></div>
+    <p id="plan-status" class="plan-status" role="status"></p>
+    <div class="owner-area">
+      <button id="owner-entry" type="button" aria-expanded="false" aria-controls="owner-form"><i data-lucide="key-round"></i><span>Sahip girişi</span><i data-lucide="chevron-right"></i></button>
+      <form id="owner-form" hidden>
+        <label for="owner-code" class="field-label">Sahip erişim kodu</label>
+        <div class="searchbox"><input id="owner-code" type="password" autocomplete="current-password" maxlength="96" required /><button type="submit" aria-label="Giriş yap"><i data-lucide="arrow-right"></i></button></div>
+      </form>
+    </div>
+  </dialog>
+  <dialog id="area-link" class="launcher-dialog" aria-labelledby="area-link-title">
+    <div class="random-heading"><span class="plans-icon" aria-hidden="true"><i data-lucide="link-2"></i></span>
+      <h2 id="area-link-title">Alan bağlantısı</h2>
+      <form method="dialog"><button class="icon-button" type="submit" title="Kapat" aria-label="Kapat"><i data-lucide="x"></i></button></form>
+    </div>
+    <div class="project-edit">
+      <input id="area-link-field" type="url" readonly aria-labelledby="area-link-title">
+      <button id="copy-area-link" class="primary" type="button"><i data-lucide="copy"></i><span>Bağlantıyı kopyala</span></button>
+      <span id="area-link-status" role="status"></span>
+    </div>
+  </dialog>
+  <dialog id="versions-dialog" class="launcher-dialog" aria-labelledby="versions-title">
+    <header class="random-heading"><span class="plans-icon" aria-hidden="true"><i data-lucide="history"></i></span><h2 id="versions-title">Sürüm geçmişi</h2><form method="dialog"><button class="icon-button" aria-label="Sürüm geçmişini kapat"><i data-lucide="x"></i></button></form></header>
+    <ol id="versions-list" class="versions-list"></ol>
+  </dialog>
+  <dialog id="model-dialog" class="launcher-dialog" aria-labelledby="model-title">
+    <header class="random-heading"><span class="plans-icon" aria-hidden="true"><i data-lucide="box"></i></span><h2 id="model-title">Model üret <span class="beta-label">Beta</span></h2><form method="dialog"><button class="icon-button" aria-label="Model üretimini kapat"><i data-lucide="x"></i></button></form></header>
+    <div class="prop-layout">
+      <form id="prop-form" class="prop-form">
+        <label for="prop-prompt">Ne üretelim?</label>
+        <textarea id="prop-prompt" rows="6" minlength="3" maxlength="600" required placeholder="Örn. 45 cm boyunda, yeşil başlıklı bir masa lambası"></textarea>
+        <button class="primary" type="submit"><i data-lucide="box"></i><span>Modeli oluştur</span><i data-lucide="arrow-right"></i></button>
+        <button id="prop-save" class="launcher-model" type="button" aria-haspopup="dialog" disabled><i data-lucide="bookmark-plus"></i><span>Projeye kaydet</span></button>
+        <div class="prop-exports">
+          <button id="prop-export" class="launcher-model" type="button" disabled><i data-lucide="download"></i><span>GLB indir</span></button>
+          <button id="prop-png" class="launcher-model" type="button" disabled><i data-lucide="camera"></i><span>PNG al</span></button>
+        </div>
+        <p id="prop-status" class="launcher-error" role="status" hidden></p>
+      </form>
+      <div id="prop-viewport" class="prop-viewport" aria-label="3B eşya önizlemesi"><output id="prop-name" hidden></output></div>
+    </div>
+  </dialog>
+  <dialog id="projects-dialog" class="launcher-dialog" aria-labelledby="projects-title">
+    <header class="random-heading"><span class="plans-icon" aria-hidden="true"><i data-lucide="folder-open"></i></span><h2 id="projects-title">Projelerim</h2><form method="dialog"><button class="icon-button" aria-label="Projeleri kapat"><i data-lucide="x"></i></button></form></header>
+    <div class="projects-tools">
+      <div class="project-filters" role="group" aria-label="Proje türü">
+        <button type="button" data-project-filter="all" aria-pressed="true">Tümü</button>
+        <button type="button" data-project-filter="map" aria-pressed="false">Haritalar</button>
+        <button type="button" data-project-filter="model" aria-pressed="false">Modeller</button>
+      </div>
+      <input id="projects-search" type="search" placeholder="Proje ara" aria-label="Proje ara" />
+    </div>
+    <ul id="projects-list" class="projects-list"></ul>
+    <p id="projects-empty" class="projects-empty" hidden></p>
+    <p id="projects-status" role="status" class="project-status" hidden></p>
+    <footer class="projects-footer">
+      <button id="projects-import" class="export" type="button"><i data-lucide="upload"></i> Yedek yükle</button>
+      <button id="projects-backup" class="export" type="button" disabled><i data-lucide="download"></i> Yedek indir</button>
+      <input id="projects-file" type="file" accept=".json,application/json" hidden />
+    </footer>
+  </dialog>
+  <dialog id="project-edit-dialog" class="launcher-dialog" aria-labelledby="project-edit-title">
+    <header class="random-heading"><span class="plans-icon" aria-hidden="true"><i data-lucide="folder-open"></i></span><h2 id="project-edit-title"></h2><form method="dialog"><button class="icon-button" aria-label="Proje işlemini kapat"><i data-lucide="x"></i></button></form></header>
+    <form id="project-edit" class="project-edit">
+      <label for="project-name">Proje adı</label><input id="project-name" type="text" maxlength="80" required />
+      <p id="project-confirm" hidden></p>
+      <p id="project-edit-error" role="alert" class="launcher-error" hidden></p>
+      <button id="project-edit-submit" class="primary" type="submit"></button>
+    </form>
+  </dialog>
+  <dialog id="settings-dialog" class="launcher-dialog" aria-labelledby="settings-title">
+    <header class="random-heading"><span class="plans-icon" aria-hidden="true"><i data-lucide="settings-2"></i></span><h2 id="settings-title">Ayarlar</h2><form method="dialog"><button class="icon-button" aria-label="Kapat"><i data-lucide="x"></i></button></form></header>
+    <div class="settings-rows">
+      <label class="settings-row" for="settings-language"><span>Dil</span><select id="settings-language"></select></label>
+      <fieldset class="settings-themes"><legend>Tema</legend><div class="settings-theme-grid">
+        <label class="theme-option"><input type="radio" name="theme" value="day" /><i data-lucide="sun"></i><span>Gündüz</span></label>
+        <label class="theme-option"><input type="radio" name="theme" value="night" /><i data-lucide="moon"></i><span>Gece</span></label>
+        <label class="theme-option"><input type="radio" name="theme" value="metal" /><i data-lucide="layers"></i><span>Metal</span></label>
+      </div></fieldset>
+      <label class="settings-row" for="settings-startup"><span>Açılış görünümü</span><select id="settings-startup"><option value="home">Ana menü</option><option value="map">Dünya haritası</option></select></label>
+      <label class="settings-row" for="settings-motion"><span>Hareket efektleri</span><input id="settings-motion" class="settings-switch" type="checkbox" role="switch" /></label>
+      <label class="settings-row" for="settings-labels"><span>Harita etiketleri</span><input id="settings-labels" class="settings-switch" type="checkbox" role="switch" /></label>
+    </div>
+  </dialog>
+  <script type="module" src="/src/launcher.js"></script>
+</body>
+</html>

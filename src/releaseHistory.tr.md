@@ -1,0 +1,36 @@
+- **v0.190** — Seçilen gerçek alanı bağlantıyla paylaşma, bağlantıdan alanı geri açma ve seçime odaklanma.
+- **v0.189** — Geniş körfez, kıyıda gökdelenler ve iki yakaya yayılan yoğun mahallelerle kurmaca metropol üretimi.
+- **v0.181** — Rastgele harita düğmesi çalışma ekranı açılır açılmaz kullanılabilir.
+- **v0.180** — Rastgele harita ile kurmaca şehir, kıyı, dağlık ve ormanlık alan üretimi.
+- **v0.176** — Geniş şehir seçimlerinde mahalle binaları ve yerel sokaklar korunur.
+- **v0.172** — Geniş alanlarda binaların haritadaki yüksekliklerinin korunması.
+- **v0.170** — Sultanahmet Camii için dilimli ana kubbe ve kurşun kaplama birleşimleri.
+- **v0.169** — Şerefeli minareler, Sultanahmet örneği ve yüksek binalar için kat ölçekli cepheler.
+- **v0.166** — Daha derin balkonlar, tuğla cepheler, iniş boruları ve ayrıntılı çatı modelleri.
+- **v0.163** — Max binalarda ayrıntılı girişler, balkonlar ve ışıklıklar. Metinden kat sayılı bina ve malzemeli eşya üretimi.
+- **v0.159** — Yükseklik verisindeki tekil sıçramaların düzeltilmesi ve etkin sahne seçeneklerinin yeşil gösterilmesi.
+- **v0.157** — Haritadan veya 3B sahneden ana menüye doğrudan dönüş.
+- **v0.156** — Max harita detayında daha ayrıntılı bina cepheleri ve çatılar.
+- **v0.150** — Altı dil, Gündüz, Gece ve Metal temaları ve tarayıcıda saklanan ayarlar.
+- **v0.132** — Açılış ekranında daha büyük ve belirgin gri noktalar.
+- **v0.131** — Açılış ekranındaki gri noktalar fare imlecinden uzaklaşır ve ardından yerlerine döner.
+- **v0.129** — Ortalanmış şehir maketi, gri noktalı kenarlar ve maketin altında açılış araçları.
+- **v0.127** — Açık renkli izometrik şehir maketi ve sade, simgeli 3B yükleme ekranı.
+- **v0.124** — Boğaz temalı açılış menüsü ve aşamaları gösteren 3B yükleme ekranı.
+- **v0.120** — Harita ve model projeleri, arama ve filtreleme, taşınabilir proje yedekleri ve saydam model PNG çıktısı.
+- **v0.096** — Model üret Beta bölümünde serbest metinden stilize 3B eşya ve GLB oluşturma.
+- **v0.091** — Açılış menüsü, sürüm geçmişi ve ölçüleri değiştirilebilir üç eşya için Model üret Beta bölümü.
+- **v0.086** — Rastgele harita ekranı. Alan büyüklüğü, arazi türü ve 3B sahne ayarlarıyla bir gerçek bölge seçilir.
+- **v0.081** — Altı seviyeli Harita detayı kaydırıcısı ve plan kilitleri.
+- **v0.076** — Yeni açılışta sahip erişimi kilitli. Max kalite Pro, XMax kalite Max planından itibaren açılıyor.
+- **v0.075** — Kıyı ve kavşak kesimleri hızlandırıldı. İlk 3B açılışta görüntüleyici ile harita verisi eşzamanlı indiriliyor.
+- **v0.074** — Kot, kavşak, kıyı, köprü ve gömülü tünel geometrisi için üretim ve QA grafı. [Görüntü incelemesi ve kurallar](docs/modelleme-denetim-raporu.md)
+- **v0.064** — Sade arayüz ve kamera araçlarında katman menüsü. Kıyı sahnelerinde çözünürlük artınca tabanın uzamasına yol açan yükseklik hatası düzeltildi.
+- **v0.059** — Kalite ve harita çözünürlüğü kaydırıcıları, planlara bağlı çözünürlükler, Süper Çizim, Pro Kalite ve plan penceresinden sahip girişi.
+- **v0.049** — Max ve XMax kalite kartlarına belirgin kilit durumu eklendi. Önceki sahip oturumları sonlandırıldı.
+- **v0.048** — Plan kartları yenilendi ve planlar penceresindeki sahip kodu alanı kaldırıldı.
+- **v0.047** — Alan planları, sunucuda sahip kodu doğrulaması, Max ve XMax bina ve yol ayrıntıları, sade harita görünümü.
+- **v0.037** — Tüm kalite seviyelerinde düz bina cepheleri ve düz çatılar. Köprü tabliyesi, korkuluklar ve ayaklar bina hacimlerinden ayrılır. Bağlı köprü parçaları ortak bir yükselti profili kullanır.
+- **v0.032** — Çok Düşük ve XMax seviyeleri, PNG render, ayrı köprü katmanı ve eğimli araziye uyumlu cephe tabanları. Boğaziçi ve Fatih Sultan Mehmet köprüleri coğrafi kule konumlarından ve referans ölçülerden modellenir. Diğer köprüler harita yollarından yaklaşık olarak üretilir.
+- **v0.022** — Düşük, Yüksek ve Max kalite seviyeleri, iptal edilebilir yükleme ekranı, açık gri cepheler, beyaz çatılar ve araziye oturan temeller.
+- **v0.012** — Yollar ortak arazi üçgenlerine oturuyor, virajlar yuvarlak bağlantılarla kapanıyor ve bağlantı rampaları daraltılıyor. GLB çıktısına pencereli cepheler, girişler ve çatı geometrisi eklendi.

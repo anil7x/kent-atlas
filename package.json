@@ -1,0 +1,33 @@
+{
+  "name": "kent-atlas",
+  "version": "0.1.90",
+  "private": true,
+  "description": "Create metre-scale 3D cities and terrain from world maps and export them as GLB.",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "repository": "github:anil7x/kent-atlas",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "start": "node server/index.js",
+    "dev": "vite --host 127.0.0.1",
+    "test": "node --test tests/*.test.js",
+    "qa:scene": "node tests/audit-scene.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^5.3.1",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@mapbox/vector-tile": "^2.0.4",
+    "clipper-lib": "6.4.2",
+    "express": "^5.2.1",
+    "lucide": "^1.89.0",
+    "maplibre-gl": "^5.16.0",
+    "pbf": "^4.0.1",
+    "pngjs": "^7.0.0",
+    "polygon-clipping": "^0.15.7",
+    "three": "^0.183.2"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.57.0",
+    "vite": "^7.3.1"
+  }
+}
